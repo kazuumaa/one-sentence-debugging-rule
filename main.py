@@ -22,6 +22,13 @@ def main():
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as f:
         f.write(RULE)
+    # Round-trip verification: read the file back and confirm it holds
+    # exactly the rule we intended to submit, byte for byte.
+    with open("/output/entry.txt", encoding="utf-8") as f:
+        written = f.read()
+    assert written == RULE, "entry.txt does not match the rule"
+    assert len(written) <= 200, "entry.txt exceeds the 200-char limit"
+    print(f"wrote {len(written)} chars to /output/entry.txt (verified)")
 
 
 if __name__ == "__main__":
